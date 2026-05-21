@@ -1,0 +1,46 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rake
+  - rubocop-rspec
+  - rubocop-sequel
+
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  Exclude:
+    - 'pkg/**/*'
+    - 'tmp/**/*'
+    - 'vendor/**/*'
+
+# sequel-listen_job.rb is the dash-named require shim matching the gem name.
+Naming/FileName:
+  Exclude:
+    - 'lib/sequel-listen_job.rb'
+
+# No mandatory top-level doc comments.
+Style/Documentation:
+  Enabled: false
+
+# Multi-line hashes align their values in a table.
+Layout/HashAlignment:
+  EnforcedColonStyle: table
+  EnforcedHashRocketStyle: table
+
+# Dev dependencies live in the gemspec by design.
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+Metrics/MethodLength:
+  Max: 20
+Metrics/AbcSize:
+  Max: 25
+Metrics/CyclomaticComplexity:
+  Max: 8
+
+RSpec/ExampleLength:
+  Max: 15
+  CountAsOne:
+    - array
+    - heredoc
+RSpec/MultipleExpectations:
+  Max: 8
